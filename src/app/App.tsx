@@ -2182,10 +2182,10 @@ function HistoryHubPage({ nav, session, page }: { nav: (p: Page) => void; sessio
     };
     scrollToTopic();
     window.addEventListener("popstate", scrollToTopic);
-    const linkStyle = (active: boolean) => `rounded-lg px-3 py-2.5 text-sm font-semibold ${active ? "bg-[#8B4513] text-white" : "text-[#5C4033] hover:bg-[#F5EFE8]"}`;
-
-  return () => window.removeEventListener("popstate", scrollToTopic);
+    return () => window.removeEventListener("popstate", scrollToTopic);
   }, [page]);
+
+  const linkStyle = (active: boolean) => `rounded-lg px-3 py-2.5 text-sm font-semibold ${active ? "bg-[#8B4513] text-white" : "text-[#5C4033] hover:bg-[#F5EFE8]"}`;
 
   return (
     <main className="min-h-screen bg-[#F9F5EE]">
