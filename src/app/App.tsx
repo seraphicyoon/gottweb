@@ -44,6 +44,7 @@ const PAGE_PATHS: Record<Page, string> = {
 };
 function pageFromPath(path: string): Page {
   const normalized = path.replace(/\/+$/, "") || "/";
+  if (normalized === PAGE_PATHS.sermons && new URLSearchParams(window.location.search).get("tema") === "fratelli") return "fratelli";
   return (Object.entries(PAGE_PATHS).find(([, value]) => value === normalized)?.[0] as Page | undefined) || "home";
 }
 
@@ -351,7 +352,7 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
     { label: "Inicio", page: "home" },
     { label: "Nosotros", page: "about" },
     { label: "Actividades", page: "events" },
-    { label: "Historia", page: "sermons" },
+    { label: "Mi historia y vocación", page: "sermons" },
     { label: "Teresa y Juan", page: "teresaJuan" },
     { label: "Galería", page: "gallery" },
     { label: "Contacto", page: "contact" },
@@ -919,20 +920,6 @@ function EventsPage({ nav }: { nav: (p: Page) => void }) {
 function SermonsPage({ nav, session }: { nav: (p: Page) => void; session: Session | null }) {
   return (
     <div>
-      <section className="relative h-64 flex items-center bg-[#8B4513] overflow-hidden">
-        <img
-          src={IMG("photo-1465692836717-6e408d9fd7a2", 1600, 500)}
-          alt="Enseñanzas e Historia"
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
-        />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionLabel><EditableText contentKey="heading.sermons.001" fallback={"ESPIRITUALIDAD Y TRAYECTORIA"} /></SectionLabel>
-          <h1 className="text-4xl md:text-5xl font-bold text-white" style={serif}><EditableText contentKey="site.sermons.001" fallback={"Enseñanzas e Historia de GETS"} /></h1>
-          <p className="text-white/60 mt-2"><EditableText contentKey="site.sermons.002" fallback={"Nuestros orígenes, pilares, desafíos y la historia de nuestra misión en Tampico y Madero."} /></p>
-        </div>
-      </section>
-
-      {/* Contenido Completo de la Historia de GETS */}
       <section className="py-12 md:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
@@ -941,6 +928,7 @@ function SermonsPage({ nav, session }: { nav: (p: Page) => void; session: Sessio
             <h2 className="text-2xl md:text-3xl font-bold text-[#5C4033] mb-4" style={serif}>
               <EditableText contentKey="history.gets.title" fallback={"Historia de GETS (Grupo Educativo Teresiano Sanjuanista)"} />
             </h2>
+            <p className="mb-3 text-gray-600 leading-relaxed"><EditableText contentKey="site.sermons.002" fallback={"Nuestros orígenes, pilares, desafíos y la historia de nuestra misión en Tampico y Madero."} /></p>
             <p className="text-gray-600 leading-relaxed text-base md:text-lg">
               <EditableText contentKey="history.gets.intro" fallback={"Les invito a conocernos en cinco líneas dinámicas que van entretejidas en nuestros orígenes, historia y dinamismo misionero, nacidos de la fuente contemplativo-apostólica Teresiana. Esta última nace de la Iglesia y para la Iglesia desde la familia, doctrina y misión de los doctores místicos de la Iglesia, Santa Teresa de Jesús y Juan de la Cruz, fundadores del carmelo Teresiano. Del principio al presente, el ritmo y los pasos, en el compartir las enseñanzas de dos de los grandes místicos van acompañados y cobran vida desde la Palabra de Dios que se conjuga en el carmelo en una mística centrada en la humanidad de Jesucristo y hecha vida."} />
             </p>
@@ -1369,11 +1357,11 @@ function PersonalStudiesPage() {
     setStudies(draft); setEditing(false);
   }
   return (
-    <main>
+    <div>
       <section className="bg-[#5C2D0E] py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionLabel><EditableText contentKey="heading.personalstudies.001" fallback={"HISTORIA · ESTUDIOS PERSONALES"} /></SectionLabel>
-          <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight" style={serif}><EditableText contentKey="site.personalstudies.001" fallback={"Estudios personales"} /></h1>
+          <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight" style={serif}><EditableText contentKey="site.personalstudies.001" fallback={"Estudios personales"} /></h2>
           <p className="mt-4 max-w-2xl text-white/80"><EditableText contentKey="site.personalstudies.002" fallback={"Catálogo de estudios y reflexiones personales."} /></p>
         </div>
       </section>
@@ -1384,10 +1372,10 @@ function PersonalStudiesPage() {
           {studies.map((study, index) => (
             <article key={study.id} className={`${index ? 'mt-5' : 'mt-4'} rounded-2xl border border-[#E7D9C8] bg-white p-6 sm:p-10`}>
               <BookOpen size={30} className="mb-5 text-[#8B4513]" aria-hidden="true" />
-              <h2 className="text-2xl sm:text-3xl font-bold leading-tight text-[#5C4033]" style={serif}>
+              <h3 className="text-2xl sm:text-3xl font-bold leading-tight text-[#5C4033]" style={serif}>
                 {study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.003" fallback={study.title} /> :
                   study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.005" fallback={study.title} /> : study.title}
-              </h2>
+              </h3>
               <p className="mt-4 text-[#755E51]">{study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.004" fallback={study.author} /> : study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.006" fallback={study.author} /> : study.author}</p>
             </article>
           ))}
@@ -1415,13 +1403,13 @@ function PersonalStudiesPage() {
           </div>
         </div>
       </div>}
-    </main>
+    </div>
   );
 }
 
 function FratelliPage({ nav, session }: { nav: (p: Page) => void; session: Session | null }) {
   return (
-    <main>
+    <div>
       <section className="bg-[#5C2D0E] py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <SectionLabel><EditableText contentKey="heading.fratelli.001" fallback={"HISTORIA · ESTUDIO EN GRUPO"} /></SectionLabel>
@@ -1444,7 +1432,7 @@ function FratelliPage({ nav, session }: { nav: (p: Page) => void; session: Sessi
         </article>
         <CommentsSection nav={nav} session={session} contentType="article" contentId="estudio-fratelli-tutti" />
       </section>
-    </main>
+    </div>
   );
 }
 
@@ -2024,7 +2012,7 @@ function ActivitiesHubPage({ nav, session }: { nav: (p: Page) => void; session: 
 
 
 
-function PersonalTrajectoryPage({ nav, filter = "all" }: { nav: (p: Page) => void; filter?: "all" | "parroquial" | "carmelitana" }) {
+function PersonalTrajectoryPage({ filter = "all" }: { filter?: "all" | "parroquial" | "carmelitana" }) {
   const stages = [
     {
       period: 'Infancia y primeros años en Tampico',
@@ -2137,7 +2125,6 @@ function PersonalTrajectoryPage({ nav, filter = "all" }: { nav: (p: Page) => voi
       </section>
       <section className="bg-[#FBF8F3] px-4 py-10 sm:px-6 md:py-14">
         <div className="mx-auto max-w-4xl">
-          {filter !== "all" && <button type="button" onClick={() => nav("sermons")} className="mb-5 text-sm font-semibold text-[#8B4513] hover:underline">← Volver a Historia</button>}
           <div className="space-y-5">
             {visibleStages.map((stage, index) => (
               <div key={stage.heading} className="contents">
@@ -2177,62 +2164,52 @@ function PersonalTrajectoryPage({ nav, filter = "all" }: { nav: (p: Page) => voi
   );
 }
 
-function HistoryHubPage({ nav, session }: { nav: (p: Page) => void; session: Session | null }) {
-  const sections = [
-    { id: 'gets', title: 'Historia de GETS' },
-    { id: 'trajectory', title: 'Trayectoria personal, académica y espiritual' },
-    { id: 'parroquial', title: 'Servicio parroquial' },
-    { id: 'carmelitana', title: 'Espiritualidad carmelitana' },
-    { id: 'studies', title: 'Estudios personales' },
-    { id: 'fratelli', title: 'Estudio en grupo de la encíclica social Fratelli tutti' },
-  ] as const;
-  type HistoryTopic = (typeof sections)[number]['id'];
-  const readTopic = (): HistoryTopic => {
-    const topic = new URLSearchParams(window.location.search).get('tema');
-    return sections.some(section => section.id === topic) ? topic as HistoryTopic : 'gets';
-  };
-  const [selected, setSelected] = useState<HistoryTopic>(readTopic);
+const HISTORY_ANCHORS: Partial<Record<string, string>> = {
+  gets: "origenes",
+  trajectory: "trayectoria",
+  parroquial: "servicio-parroquial",
+  carmelitana: "espiritualidad-carmelitana",
+  studies: "estudios-personales",
+};
+
+function HistoryHubPage({ nav, session, page }: { nav: (p: Page) => void; session: Session | null; page: Page }) {
+  const isGroupStudy = page === "fratelli";
   useEffect(() => {
-    const syncTopic = () => setSelected(readTopic());
-    window.addEventListener('popstate', syncTopic);
-    return () => window.removeEventListener('popstate', syncTopic);
-  }, []);
-  const selectTopic = (topic: HistoryTopic) => {
-    const url = topic === 'gets' ? PAGE_PATHS.sermons : `${PAGE_PATHS.sermons}?tema=${topic}`;
-    window.history.pushState({}, '', url);
-    setSelected(topic);
-  };
+    const scrollToTopic = () => {
+      const topic = page === "sermons" ? new URLSearchParams(window.location.search).get("tema") : page;
+      const anchor = topic && HISTORY_ANCHORS[topic];
+      if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
+    };
+    scrollToTopic();
+    window.addEventListener("popstate", scrollToTopic);
+    const linkStyle = (active: boolean) => `rounded-lg px-3 py-2.5 text-sm font-semibold ${active ? "bg-[#8B4513] text-white" : "text-[#5C4033] hover:bg-[#F5EFE8]"}`;
+
+  return () => window.removeEventListener("popstate", scrollToTopic);
+  }, [page]);
+
   return (
-    <main className="bg-[#F9F5EE] min-h-screen">
-      <section className="bg-[#5C2D0E] py-12 md:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <SectionLabel>GETS · NUESTRA TRAYECTORIA</SectionLabel>
-          <h1 className="text-3xl md:text-5xl font-bold text-white" style={serif}>Historia</h1>
-          <p className="mt-3 text-white/80">Explora cada apartado y comparte su enlace de forma independiente.</p>
+    <main className="min-h-screen bg-[#F9F5EE]">
+      {!isGroupStudy && <header className="bg-[#5C2D0E] py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionLabel>María Luisa Rodríguez Assemat</SectionLabel>
+          <h1 className="text-3xl font-bold text-white md:text-5xl" style={serif}>Mi historia y vocación</h1>
         </div>
-      </section>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <nav className="mb-6 rounded-2xl border border-[#E7D9C8] bg-white p-2 shadow-sm" aria-label="Temas de historia">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {sections.map(section => (
-              <a key={section.id} href={section.id === "gets" ? PAGE_PATHS.sermons : `${PAGE_PATHS.sermons}?tema=${section.id}`} onClick={event => { event.preventDefault(); selectTopic(section.id); }}
-                aria-current={selected === section.id ? "page" : undefined}
-                className={`rounded-lg px-3 py-2.5 text-left text-xs sm:text-sm font-semibold leading-snug transition-colors ${selected === section.id ? 'bg-[#8B4513] text-white shadow-sm' : 'text-[#5C4033] hover:bg-[#F5EFE8]'}`}>
-                {section.title}
-              </a>
-            ))}
-          </div>
+      </header>}
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <nav className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-[#E7D9C8] bg-white p-2 shadow-sm" aria-label="Temas de historia">
+          <a href={PAGE_PATHS.sermons} aria-current={isGroupStudy ? undefined : "page"} className={linkStyle(!isGroupStudy)}>Mi historia y vocación</a>
+          <a href={PAGE_PATHS.fratelli} aria-current={isGroupStudy ? "page" : undefined} className={linkStyle(isGroupStudy)}>
+            Estudio en grupo de la encíclica social Fratelli tutti
+          </a>
         </nav>
-        <div id="contenido-historia" aria-live="polite" className="overflow-hidden rounded-2xl bg-white shadow-sm">
-          {selected === 'gets' && <SermonsPage nav={nav} session={session} />}
-          {selected === 'trajectory' && <PersonalTrajectoryPage nav={nav} />}
-          {selected === 'parroquial' && <PersonalTrajectoryPage nav={nav} filter="parroquial" />}
-          {selected === 'carmelitana' && <PersonalTrajectoryPage nav={nav} filter="carmelitana" />}
-          {selected === 'diocese' && <DiocesePage />}
-          {selected === 'studies' && <PersonalStudiesPage />}
-          {selected === 'parish' && <ParishPage />}
-          {selected === 'meetings' && <DiocesanMeetingsPage />}
-          {selected === 'fratelli' && <FratelliPage nav={nav} session={session} />}
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+          {isGroupStudy ? <FratelliPage nav={nav} session={session} /> : <>
+            <div id="origenes" className="scroll-mt-28"><SermonsPage nav={nav} session={session} /></div>
+            <div id="trayectoria" className="scroll-mt-28"><PersonalTrajectoryPage /></div>
+            <div id="servicio-parroquial" className="scroll-mt-28"><PersonalTrajectoryPage filter="parroquial" /></div>
+            <div id="espiritualidad-carmelitana" className="scroll-mt-28"><PersonalTrajectoryPage filter="carmelitana" /></div>
+            <div id="estudios-personales" className="scroll-mt-28"><PersonalStudiesPage /></div>
+          </>}
         </div>
       </div>
     </main>
@@ -2280,7 +2257,7 @@ export default function App() {
 
   const nav = (p: Page) => {
     const path = PAGE_PATHS[p];
-    if (window.location.pathname !== path) window.history.pushState({}, '', path);
+    if (window.location.pathname + window.location.search !== path) window.history.pushState({}, '', path);
     setPage(p);
     setMobileOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2297,14 +2274,10 @@ export default function App() {
       {page === "diocesanActivities" && <DiocesanActivitiesPage />}
       {page === "lumen" && <LumenPage nav={nav} session={session} />}
       {page === "workshopIntro" && <WorkshopIntroPage nav={nav} session={session} />}
-      {page === "sermons" && <HistoryHubPage nav={nav} session={session} />}
-      {page === "parroquial" && <PersonalTrajectoryPage nav={nav} filter="parroquial" />}
-      {page === "carmelitana" && <PersonalTrajectoryPage nav={nav} filter="carmelitana" />}
+      {(page === "sermons" || page === "parroquial" || page === "carmelitana" || page === "studies" || page === "fratelli") && <HistoryHubPage nav={nav} session={session} page={page} />}
       {page === "diocese" && <DiocesePage />}
-      {page === "studies" && <PersonalStudiesPage />}
       {page === "parish" && <ParishPage />}
       {page === "diocesanMeetings" && <DiocesanMeetingsPage />}
-      {page === "fratelli" && <FratelliPage nav={nav} session={session} />}
       {page === "gallery" && <GalleryPage nav={nav} session={session} />}
       {page === "contact" && <ContactPage nav={nav} />}
       {page === "classroom" && (authReady ? <Classroom key={session?.user.id || 'guest'} session={session} isAdmin={isAdmin} onLogin={() => nav('login')} onAdmin={() => nav('admin')} /> : <p className="p-12 text-center"><EditableText contentKey="site.historyhub.002" fallback={"Comprobando sesión…"} /></p>)}
