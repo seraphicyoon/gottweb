@@ -917,116 +917,109 @@ function EventsPage({ nav }: { nav: (p: Page) => void }) {
 
 // ===================== SERMONS PAGE (ENSEÑANZAS E HISTORIA) =====================
 
-function SermonsPage({ nav, session }: { nav: (p: Page) => void; session: Session | null }) {
+const historyHeading = "text-2xl font-bold leading-tight text-[#5C4033] sm:text-3xl";
+const historySection = "scroll-mt-28 border-t border-[#E7D9C8] py-9 sm:py-12";
+
+function HistoryOrigins() {
   return (
-    <div>
-      <section className="py-12 md:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          {/* Introducción */}
-          <div className="bg-[#F5EFE8] rounded-3xl p-8 md:p-10 border border-[#8B4513]/10">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#5C4033] mb-4" style={serif}>
-              <EditableText contentKey="history.gets.title" fallback={"Historia de GETS (Grupo Educativo Teresiano Sanjuanista)"} />
-            </h2>
-            <p className="mb-3 text-gray-600 leading-relaxed"><EditableText contentKey="site.sermons.002" fallback={"Nuestros orígenes, pilares, desafíos y la historia de nuestra misión en Tampico y Madero."} /></p>
-            <p className="text-gray-600 leading-relaxed text-base md:text-lg">
-              <EditableText contentKey="history.gets.intro" fallback={"Les invito a conocernos en cinco líneas dinámicas que van entretejidas en nuestros orígenes, historia y dinamismo misionero, nacidos de la fuente contemplativo-apostólica Teresiana. Esta última nace de la Iglesia y para la Iglesia desde la familia, doctrina y misión de los doctores místicos de la Iglesia, Santa Teresa de Jesús y Juan de la Cruz, fundadores del carmelo Teresiano. Del principio al presente, el ritmo y los pasos, en el compartir las enseñanzas de dos de los grandes místicos van acompañados y cobran vida desde la Palabra de Dios que se conjuga en el carmelo en una mística centrada en la humanidad de Jesucristo y hecha vida."} />
-            </p>
+    <section id="origenes" className="scroll-mt-28 space-y-7 pb-9 sm:space-y-9 sm:pb-12">
+      {/* Introducción */}
+      <div className="space-y-3">
+        <h2 className={historyHeading} style={serif}>
+          <EditableText contentKey="history.gets.title" fallback={"Orígenes y misión de GETS"} />
+        </h2>
+        <p className="mb-3 text-gray-600 leading-relaxed"><EditableText contentKey="site.sermons.002" fallback={"Nuestros orígenes, pilares, desafíos y la historia de nuestra misión en Tampico y Madero."} /></p>
+        <p className="text-gray-600 leading-relaxed text-base md:text-lg">
+          <EditableText contentKey="history.gets.intro" fallback={"Les invito a conocernos en cinco líneas dinámicas que van entretejidas en nuestros orígenes, historia y dinamismo misionero, nacidos de la fuente contemplativo-apostólica Teresiana. Esta última nace de la Iglesia y para la Iglesia desde la familia, doctrina y misión de los doctores místicos de la Iglesia, Santa Teresa de Jesús y Juan de la Cruz, fundadores del carmelo Teresiano. Del principio al presente, el ritmo y los pasos, en el compartir las enseñanzas de dos de los grandes místicos van acompañados y cobran vida desde la Palabra de Dios que se conjuga en el carmelo en una mística centrada en la humanidad de Jesucristo y hecha vida."} />
+        </p>
+      </div>
+
+      {/* Visión */}
+      <div>
+        <h3 className="text-xl font-bold text-[#5C4033] mb-3" style={serif}><EditableText contentKey="site.sermons.003" fallback={"Nuestra Visión y Valores"} /></h3>
+        <p className="text-gray-600 mb-5 text-base leading-relaxed">
+          <EditableText contentKey="history.vision.intro" fallback={"Pretendemos hacer vida nuestra visión. Nuestras comunidades y apostolado responden y tienen como fundamento los documentos del Magisterio de la Iglesia:"} />
+        </p>
+
+        {/* Tarjeta de Fundamentos Doctrinales de la Nota */}
+        <div className="bg-[#F5EFE8] rounded-2xl p-6 md:p-7 border border-[#8B4513]/15 mb-6 shadow-sm">
+          <div className="flex items-center gap-2 mb-3">
+            <ScrollText size={18} className="text-[#8B4513]" />
+            <h4 className="font-bold text-[#5C4033] text-sm uppercase tracking-wider"><EditableText contentKey="site.sermons.004" fallback={"Fundamentos del Laicado"} /></h4>
           </div>
 
-          {/* Visión */}
-          <div>
-            <h3 className="text-xl font-bold text-[#5C4033] mb-3" style={serif}><EditableText contentKey="site.sermons.003" fallback={"Nuestra Visión y Valores"} /></h3>
-            <p className="text-gray-500 mb-5 text-sm leading-relaxed">
-              <EditableText contentKey="history.vision.intro" fallback={"Pretendemos hacer vida nuestra visión. Nuestras comunidades y apostolado responden y tienen como fundamento los documentos del Magisterio de la Iglesia:"} />
-            </p>
-
-            {/* Tarjeta de Fundamentos Doctrinales de la Nota */}
-            <div className="bg-[#F5EFE8] rounded-2xl p-6 md:p-7 border border-[#8B4513]/15 mb-6 shadow-sm">
-              <div className="flex items-center gap-2 mb-3">
-                <ScrollText size={18} className="text-[#8B4513]" />
-                <h4 className="font-bold text-[#5C4033] text-sm uppercase tracking-wider"><EditableText contentKey="site.sermons.004" fallback={"Fundamentos del Laicado"} /></h4>
-              </div>
-              
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#8B4513]/20 mb-4 text-xs text-[#8B4513] font-semibold">
-                <BookOpen size={14} />
-                <span>La Biblia: tienen como fundamento</span>
-              </div>
-
-              <EditableList compact listKey="history.vision.foundations" items={["**Decreto:**Apostolicam Actuositatem (Decreto conciliar sobre el apostolado de los laicos).","**Constitución Dogmática:**Lumen Gentium (Especialmente el Capítulo IV, Laicos).","**Exhortación Apostólica (Post-sinodal):**Christifideles Laici (sobre la vocación y misión de los fieles laicos)."]} />
-            </div>
-
-            <div className="grid gap-3">
-              <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
-                <EditableText contentKey="history.vision.principle1" fallback={"**En la escucha atenta:** Verdadera, acogedora y profunda."} />
-              </div>
-              <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
-                <EditableText contentKey="history.vision.principle2" fallback={"**En el diálogo:** Dirigido a la comprensión sin intentar cambiar al otro a nuestra forma de pensar o de ser."} />
-              </div>
-              <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
-                <EditableText contentKey="history.vision.principle3" fallback={"**En la oración:** Nacida del encuentro con la mirada de Jesús."} />
-              </div>
-            </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#8B4513]/20 mb-4 text-xs text-[#8B4513] font-semibold">
+            <BookOpen size={14} />
+            <span>La Biblia: tienen como fundamento</span>
           </div>
 
-          {/* Lema y Proyección */}
-          <div className="bg-[#8B4513] text-white rounded-3xl p-8 text-center relative overflow-hidden">
-            <div className="text-[#D4AF37] text-4xl font-serif mb-2">"</div>
-            <p className="text-xl md:text-2xl font-medium italic mb-4" style={serif}>
-              <EditableText contentKey="history.vision.quote" fallback={"“Es tiempo de caminar” vamos descalzos, y libres, en comunidad, “Juntos andemos Señor” Con los místicos como fuente y camino hacia la unión con Dios."} />
-            </p>
-            <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">Lema y Proyección GETS</span>
-          </div>
-
-          {/* Desafíos, Pautas y Herramientas */}
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-[#F5EFE8] p-6 rounded-2xl">
-              <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="heading.sermons.002" fallback={"Nuestros Desafíos"} /></h4>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                <EditableText contentKey="history.challenges.description" fallback={"Encender la chispa que arda no tanto en qué hacer en la Iglesia, como en ser mejores, auténticos “hombres nuevos” para transformar en vida y verdad el Evangelio de Jesucristo y reavivar la esperanza en un mundo incierto de cambios vertiginosos."} />
-              </p>
-            </div>
-            <div className="bg-[#F5EFE8] p-6 rounded-2xl">
-              <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="heading.sermons.003" fallback={"Nuestras Pautas"} /></h4>
-              <EditableList compact listKey="history.pautas" items={["Conocimiento de sí (Primera Morada).","Silencio e interioridad."]} />
-            </div>
-            <div className="bg-[#F5EFE8] p-6 rounded-2xl">
-              <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="site.sermons.005" fallback={"Nuestras Herramientas"} /></h4>
-              <EditableList compact listKey="history.tools" items={["**La Fe:** Guía irremplazable.","**La Esperanza:** “La Esperanza tanto alcanza cuanto espera”.","**El Amor:** Única fuerza capaz de movernos y hacernos avanzar hacia el encuentro con Dios."]} />
-            </div>
-          </div>
-
-          {/* Historia y Misión / Trayectoria */}
-          <div className="space-y-6 pt-4 border-t border-gray-200">
-            <h3 className="text-2xl font-bold text-[#5C4033]" style={serif}><EditableText contentKey="site.sermons.006" fallback={"Historia y Misión: Promoción de Talleres y Retiros"} /></h3>
-            
-            <div className="space-y-4">
-              <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.007" fallback={"1. Promoción de talleres y retiros del Carmelo Teresiano"} /></h4>
-                <EditableList compact listKey="history.mission.group1" items={["**Jornadas de Contemplación con las Moradas de Santa Teresa de Jesús:** Creador y dirigente: Rev. Padre Rafael Checa ocd. Lugar: Centro Manresa, Tampico (Duración: Cuatro años).","**Talleres de Formación Espiritual y Humana:** Conferencista: Luis Jorge González ocd. Lugar: Seminario de Tampico.","**Programación neurolingüística y espiritualidad (Año 2000):** Coordinadores y expositores: Luis Jorge González; colaboradora: María Luisa Rodríguez Assemat.","**SETS (Seguimiento, retiros y clases a grupos y personas):** Lugar: Residencia particular (Duración: 20 años).","**Clases de Educación Continua:** Temas de espiritualidad en las obras de Teresa de Jesús; «La Biblia con ojos de mujer» y reflexiones sobre Edith Stein y Viktor Frankl."]} />
-              </div>
-
-              <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.008" fallback={"2. Espiritualidad y Formación Integral"} /></h4>
-                <EditableList compact listKey="history.mission.group2" items={["**Semana de Espiritualidad Teresiano-Sanjuanista (Año aprox. 2005):** Expositores y dirigentes: Maximiliano Herraiz García ocd y Luis Jorge González. Lugar: Casa de Ana María Rabaté.","**Conferencias sobre Santa Teresa de Jesús y San Juan de la Cruz:** Ponente: Maximiliano Herraiz García ocd. Lugar: Seminario de Tampico (Duración: Tres años).","**Talleres de Formación espiritual aplicada a las misiones:** Coordinadores: Luis Jorge González ocd y María Luisa Rodríguez Assemat oscd. Lugar: Seminarios carmelitas en Nairobi, Kenia y en Morogoro, Tanzania.","**Talleres de formación en desarrollo humano y fe para agentes de Pastoral:** Conferencista y coordinadora: María Luisa Rodríguez Assemat. Lugar: Ciudad Madero, Tamaulipas (Duración: Seis años).","**Clases Teresiano-Sanjuanistas:** María Luisa Rodríguez Assemat. Lugar: Instituto Cultural Tampico (Duración: Diez años).","**Retiros en línea.**"]} />
-              </div>
-
-              <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
-                <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.009" fallback={"3. Congresos y Simposios"} /></h4>
-                <EditableList compact listKey="history.mission.group3" items={["**Simposio de Psicología y Espiritualidad en Roma (2003):** Participación en Roma de María Luisa Rodríguez Assemat con el Grupo de Psicología y Espiritualidad.","**Congreso Internacional de Mística en Münsterschwarzach, Alemania:** Participación de José Ignacio Rodríguez Assemat y María Luisa Rodríguez Assemat."]} />
-              </div>
-            </div>
-
-          </div>
-          <CommentsSection nav={nav} session={session} contentType="article" contentId="historia-de-gets" />
+          <EditableList compact listKey="history.vision.foundations" items={["**Decreto:**Apostolicam Actuositatem (Decreto conciliar sobre el apostolado de los laicos).","**Constitución Dogmática:**Lumen Gentium (Especialmente el Capítulo IV, Laicos).","**Exhortación Apostólica (Post-sinodal):**Christifideles Laici (sobre la vocación y misión de los fieles laicos)."]} />
         </div>
-      </section>
 
-    </div>
+        <div className="grid gap-3">
+          <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
+            <EditableText contentKey="history.vision.principle1" fallback={"**En la escucha atenta:** Verdadera, acogedora y profunda."} />
+          </div>
+          <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
+            <EditableText contentKey="history.vision.principle2" fallback={"**En el diálogo:** Dirigido a la comprensión sin intentar cambiar al otro a nuestra forma de pensar o de ser."} />
+          </div>
+          <div className="bg-[#F5EFE8]/50 p-4 rounded-xl border-l-4 border-[#8B4513] text-sm text-gray-600">
+            <EditableText contentKey="history.vision.principle3" fallback={"**En la oración:** Nacida del encuentro con la mirada de Jesús."} />
+          </div>
+        </div>
+      </div>
+
+      {/* Lema y Proyección */}
+      <div className="rounded-r-lg border-l-4 border-[#A46B36] bg-[#F5EFE8] px-5 py-4 text-[#5C4033] sm:px-7">
+          <p className="text-xl md:text-2xl font-medium italic mb-4" style={serif}>
+          <EditableText contentKey="history.vision.quote" fallback={"“Es tiempo de caminar” vamos descalzos, y libres, en comunidad, “Juntos andemos Señor” Con los místicos como fuente y camino hacia la unión con Dios."} />
+        </p>
+        <span className="text-xs uppercase tracking-widest text-[#755E51] font-semibold">Lema y Proyección GETS</span>
+      </div>
+
+      {/* Desafíos, Pautas y Herramientas */}
+      <div className="grid md:grid-cols-3 gap-6">
+        <div className="bg-[#F5EFE8] p-6 rounded-2xl">
+          <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="heading.sermons.002" fallback={"Nuestros Desafíos"} /></h4>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            <EditableText contentKey="history.challenges.description" fallback={"Encender la chispa que arda no tanto en qué hacer en la Iglesia, como en ser mejores, auténticos “hombres nuevos” para transformar en vida y verdad el Evangelio de Jesucristo y reavivar la esperanza en un mundo incierto de cambios vertiginosos."} />
+          </p>
+        </div>
+        <div className="bg-[#F5EFE8] p-6 rounded-2xl">
+          <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="heading.sermons.003" fallback={"Nuestras Pautas"} /></h4>
+          <EditableList compact listKey="history.pautas" items={["Conocimiento de sí (Primera Morada).","Silencio e interioridad."]} />
+        </div>
+        <div className="bg-[#F5EFE8] p-6 rounded-2xl">
+          <h4 className="font-bold text-[#5C4033] mb-3 text-base" style={serif}><EditableText contentKey="site.sermons.005" fallback={"Nuestras Herramientas"} /></h4>
+          <EditableList compact listKey="history.tools" items={["**La Fe:** Guía irremplazable.","**La Esperanza:** “La Esperanza tanto alcanza cuanto espera”.","**El Amor:** Única fuerza capaz de movernos y hacernos avanzar hacia el encuentro con Dios."]} />
+        </div>
+      </div>
+
+      {/* Historia y Misión / Trayectoria */}
+      <div className="space-y-6 pt-4 border-t border-gray-200">
+        <h3 className="text-2xl font-bold text-[#5C4033]" style={serif}><EditableText contentKey="site.sermons.006" fallback={"Historia y Misión: Promoción de Talleres y Retiros"} /></h3>
+
+        <div className="space-y-4">
+          <div className="border-b border-[#E7D9C8] pb-4">
+            <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.007" fallback={"1. Promoción de talleres y retiros del Carmelo Teresiano"} /></h4>
+            <EditableList compact listKey="history.mission.group1" items={["**Jornadas de Contemplación con las Moradas de Santa Teresa de Jesús:** Creador y dirigente: Rev. Padre Rafael Checa ocd. Lugar: Centro Manresa, Tampico (Duración: Cuatro años).","**Talleres de Formación Espiritual y Humana:** Conferencista: Luis Jorge González ocd. Lugar: Seminario de Tampico.","**Programación neurolingüística y espiritualidad (Año 2000):** Coordinadores y expositores: Luis Jorge González; colaboradora: María Luisa Rodríguez Assemat.","**SETS (Seguimiento, retiros y clases a grupos y personas):** Lugar: Residencia particular (Duración: 20 años).","**Clases de Educación Continua:** Temas de espiritualidad en las obras de Teresa de Jesús; «La Biblia con ojos de mujer» y reflexiones sobre Edith Stein y Viktor Frankl."]} />
+          </div>
+
+          <div className="border-b border-[#E7D9C8] pb-4">
+            <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.008" fallback={"2. Espiritualidad y Formación Integral"} /></h4>
+            <EditableList compact listKey="history.mission.group2" items={["**Semana de Espiritualidad Teresiano-Sanjuanista (Año aprox. 2005):** Expositores y dirigentes: Maximiliano Herraiz García ocd y Luis Jorge González. Lugar: Casa de Ana María Rabaté.","**Conferencias sobre Santa Teresa de Jesús y San Juan de la Cruz:** Ponente: Maximiliano Herraiz García ocd. Lugar: Seminario de Tampico (Duración: Tres años).","**Talleres de Formación espiritual aplicada a las misiones:** Coordinadores: Luis Jorge González ocd y María Luisa Rodríguez Assemat oscd. Lugar: Seminarios carmelitas en Nairobi, Kenia y en Morogoro, Tanzania.","**Talleres de formación en desarrollo humano y fe para agentes de Pastoral:** Conferencista y coordinadora: María Luisa Rodríguez Assemat. Lugar: Ciudad Madero, Tamaulipas (Duración: Seis años).","**Clases Teresiano-Sanjuanistas:** María Luisa Rodríguez Assemat. Lugar: Instituto Cultural Tampico (Duración: Diez años).","**Retiros en línea.**"]} />
+          </div>
+
+          <div className="border-b border-[#E7D9C8] pb-4">
+            <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.009" fallback={"3. Congresos y Simposios"} /></h4>
+            <EditableList compact listKey="history.mission.group3" items={["**Simposio de Psicología y Espiritualidad en Roma (2003):** Participación en Roma de María Luisa Rodríguez Assemat con el Grupo de Psicología y Espiritualidad.","**Congreso Internacional de Mística en Münsterschwarzach, Alemania:** Participación de José Ignacio Rodríguez Assemat y María Luisa Rodríguez Assemat."]} />
+          </div>
+        </div>
+
+      </div>
+    </section>
   );
 }
-
-// ===================== GALLERY PAGE =====================
 
 function CommentsSection({ nav, session, contentType, contentId }: { nav: (p: Page) => void; session: Session | null; contentType: 'photo' | 'article'; contentId: string }) {
   const [comments, setComments] = useState<GalleryComment[]>([]);
@@ -1313,7 +1306,7 @@ const INITIAL_PERSONAL_STUDIES: PersonalStudy[] = [
   { id: 'original-1', title: 'Clasificación de diversas escenas en el Evangelio de San Marcos', author: 'Lic. María Luisa Rodríguez Assemat' },
   { id: 'original-2', title: 'Presentación de la síntesis de hechos, actitudes y acciones de Jesús, acciones de los discípulos y actitudes de los apóstoles en el Evangelio de San Marcos', author: 'Lic. María Luisa Rodríguez Assemat' },
 ];
-function PersonalStudiesPage() {
+function HistoryStudies() {
   const [studies, setStudies] = useState<PersonalStudy[]>(INITIAL_PERSONAL_STUDIES);
   const [draft, setDraft] = useState<PersonalStudy[]>(INITIAL_PERSONAL_STUDIES);
   const [editing, setEditing] = useState(false);
@@ -1357,31 +1350,20 @@ function PersonalStudiesPage() {
     setStudies(draft); setEditing(false);
   }
   return (
-    <div>
-      <section className="bg-[#5C2D0E] py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionLabel><EditableText contentKey="heading.personalstudies.001" fallback={"HISTORIA · ESTUDIOS PERSONALES"} /></SectionLabel>
-          <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight" style={serif}><EditableText contentKey="site.personalstudies.001" fallback={"Estudios personales"} /></h2>
-          <p className="mt-4 max-w-2xl text-white/80"><EditableText contentKey="site.personalstudies.002" fallback={"Catálogo de estudios y reflexiones personales."} /></p>
-        </div>
-      </section>
-      <section className="bg-[#F9F5EE] px-4 py-16 sm:px-6">
-        <div className="max-w-5xl mx-auto">
-          <SectionLabel><EditableText contentKey="heading.personalstudies.002" fallback={"CATÁLOGO DE ESTUDIOS"} /></SectionLabel>
-          {isAdmin && <button type="button" onClick={() => { setDraft(studies.map(x => ({ ...x }))); setError(''); setEditing(true); }} className="my-5 rounded-xl bg-[#8B4513] px-5 py-3 font-semibold text-white">✎ Administrar estudios · Añadir o eliminar</button>}
-          {studies.map((study, index) => (
-            <article key={study.id} className={`${index ? 'mt-5' : 'mt-4'} rounded-2xl border border-[#E7D9C8] bg-white p-6 sm:p-10`}>
-              <BookOpen size={30} className="mb-5 text-[#8B4513]" aria-hidden="true" />
-              <h3 className="text-2xl sm:text-3xl font-bold leading-tight text-[#5C4033]" style={serif}>
-                {study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.003" fallback={study.title} /> :
-                  study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.005" fallback={study.title} /> : study.title}
-              </h3>
-              <p className="mt-4 text-[#755E51]">{study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.004" fallback={study.author} /> : study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.006" fallback={study.author} /> : study.author}</p>
-            </article>
-          ))}
-          {studies.length === 0 && <p className="mt-6 text-[#755E51]">Todavía no hay estudios publicados.</p>}
-        </div>
-      </section>
+    <section id="estudios-personales" className={historySection}>
+      <h2 className={historyHeading} style={serif}><EditableText contentKey="site.personalstudies.001" fallback={"Estudios personales"} /></h2>
+      <p className="mb-5 mt-2 text-[#755E51]"><EditableText contentKey="site.personalstudies.002" fallback={"Catálogo de estudios y reflexiones personales."} /></p>
+      {isAdmin && <button type="button" onClick={() => { setDraft(studies.map(x => ({ ...x }))); setError(''); setEditing(true); }} className="my-5 rounded-xl bg-[#8B4513] px-5 py-3 font-semibold text-white">✎ Administrar estudios · Añadir o eliminar</button>}
+      {studies.map((study) => (
+        <article key={study.id} className="mt-4 border-l-2 border-[#DEC8B1] py-1 pl-4">
+            <h3 className="text-lg sm:text-xl font-bold leading-tight text-[#5C4033]" style={serif}>
+            {study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.003" fallback={study.title} /> :
+              study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.005" fallback={study.title} /> : study.title}
+          </h3>
+          <p className="mt-1 text-[#755E51]">{study.id === 'original-1' ? <EditableText contentKey="site.personalstudies.004" fallback={study.author} /> : study.id === 'original-2' ? <EditableText contentKey="site.personalstudies.006" fallback={study.author} /> : study.author}</p>
+        </article>
+      ))}
+      {studies.length === 0 && <p className="mt-6 text-[#755E51]">Todavía no hay estudios publicados.</p>}
       {editing && isAdmin && <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="Administrar estudios">
         <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl md:p-8">
           <h2 className="mb-2 text-2xl font-bold text-[#5C4033]">Administrar estudios</h2>
@@ -1403,7 +1385,7 @@ function PersonalStudiesPage() {
           </div>
         </div>
       </div>}
-    </div>
+    </section>
   );
 }
 
@@ -2012,7 +1994,7 @@ function ActivitiesHubPage({ nav, session }: { nav: (p: Page) => void; session: 
 
 
 
-function PersonalTrajectoryPage({ filter = "all" }: { filter?: "all" | "parroquial" | "carmelitana" }) {
+function HistoryTrajectory({ filter, id, title }: { filter: "all" | "parroquial" | "carmelitana"; id: string; title: string }) {
   const stages = [
     {
       period: 'Infancia y primeros años en Tampico',
@@ -2117,50 +2099,26 @@ function PersonalTrajectoryPage({ filter = "all" }: { filter?: "all" | "parroqui
       ? ["Servicio a la comunidad parroquial", "Diócesis y Seminario de Tampico", "Servicio a niños, jóvenes y comunidades y misiones locales"].includes(stage.heading)
       : stage.heading === "Acompañamiento, contemplación y retiros");
   return (
-    <div>
-      <section className="bg-[#5C2D0E] px-6 py-12 text-center md:py-16">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7C786]">Memoria y vocación</span>
-        <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-bold text-white md:text-4xl" style={serif}>{filter === "parroquial" ? "Servicio parroquial" : filter === "carmelitana" ? "Espiritualidad carmelitana" : "Trayectoria personal, académica y espiritual"}</h2>
-        <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/80">{filter === "parroquial" ? "Historia y participación en la vida parroquial." : filter === "carmelitana" ? "Retiros, contemplación y formación en la espiritualidad carmelitana." : "Un recorrido por las experiencias personales, académicas, familiares y de servicio que acompañaron el camino hacia GETS."}</p>
-      </section>
-      <section className="bg-[#FBF8F3] px-4 py-10 sm:px-6 md:py-14">
-        <div className="mx-auto max-w-4xl">
-          <div className="space-y-5">
-            {visibleStages.map((stage, index) => (
-              <div key={stage.heading} className="contents">
-                {(stage.heading === 'Servicio a la comunidad parroquial' || stage.heading === 'Acompañamiento, contemplación y retiros' || stage.heading === 'Diócesis y Seminario de Tampico') && (
-                  <div className="pt-8 pb-2">
-                    <div className="mb-3 h-px bg-[#DEC8B1]" />
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A46B36]"><EditableText contentKey="site.personaltrajectory.001" fallback={"Trayectoria de servicio"} /></p>
-                    <h3 className="mt-2 text-2xl font-bold text-[#8B4513] sm:text-3xl" style={serif}>
-                      {stage.heading === 'Servicio a la comunidad parroquial' ? 'Servicio parroquial' : stage.heading === 'Acompañamiento, contemplación y retiros' ? 'Espiritualidad carmelitana' : 'Servicio diocesano'}
-                    </h3>
-                  </div>
-                )}
-                <article className="rounded-2xl border border-[#E7D9C8] bg-white p-6 shadow-sm sm:p-8">
-                <div className="mb-4 flex items-start gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5EFE8] text-sm font-bold text-[#8B4513]">{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <p className="mb-1 text-xs font-bold uppercase tracking-[0.13em] text-[#A46B36]"><EditableText contentKey={`trajectory.${stage.heading}.period`} fallback={stage.period} /></p>
-                    <h3 className={`font-bold text-[#5C4033] ${index === 4 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`} style={serif}><EditableText contentKey={`trajectory.${stage.heading}.heading`} fallback={stage.heading} /></h3>
-                  </div>
-                </div>
-                <div className="space-y-4 pl-0 text-[15px] leading-7 text-[#66584F] sm:pl-14">
-                  {stage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className={stage.heading === 'Vida familiar' ? 'font-medium text-[#9A4B23]' : undefined}><EditableText contentKey={`trajectory.${stage.heading}.paragraph.${paragraphIndex}`} fallback={paragraph} /></p>)}
-                  {'sections' in stage && stage.sections?.map((section, sectionIndex) => (
-                    <section key={section.title} className="pt-2">
-                      <h4 className="mb-3 border-l-[3px] border-[#C69B52] pl-3 text-lg font-semibold text-[#8B4513]"><EditableText contentKey={`trajectory.${stage.heading}.section.${sectionIndex}.title`} fallback={section.title} /></h4>
-                      <div className="space-y-3">{section.paragraphs.map((paragraph, index) => <p key={index}><EditableText contentKey={`trajectory.${stage.heading}.section.${sectionIndex}.paragraph.${index}`} fallback={paragraph} /></p>)}</div>
-                    </section>
-                  ))}
-                </div>
-              </article>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <section id={id} className={historySection}>
+      <h2 className={historyHeading} style={serif}>{title}</h2>
+      <div className="mt-6 space-y-7 border-l-2 border-[#DEC8B1] pl-4 sm:pl-6">
+        {visibleStages.map(stage => (
+          <article key={stage.heading}>
+            <p className="mb-1 text-sm font-semibold text-[#8B4513]"><EditableText contentKey={`trajectory.${stage.heading}.period`} fallback={stage.period} /></p>
+            <h3 className="mb-3 text-xl font-bold text-[#5C4033]" style={serif}><EditableText contentKey={`trajectory.${stage.heading}.heading`} fallback={stage.heading} /></h3>
+            <div className="space-y-3 text-base leading-relaxed text-[#66584F]">
+              {stage.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex} className={stage.heading === 'Vida familiar' ? 'font-medium text-[#9A4B23]' : undefined}><EditableText contentKey={`trajectory.${stage.heading}.paragraph.${paragraphIndex}`} fallback={paragraph} /></p>)}
+              {'sections' in stage && stage.sections?.map((section, sectionIndex) => (
+                <section key={section.title} className="pt-2">
+                  <h4 className="mb-3 border-l-[3px] border-[#C69B52] pl-3 text-lg font-semibold text-[#8B4513]"><EditableText contentKey={`trajectory.${stage.heading}.section.${sectionIndex}.title`} fallback={section.title} /></h4>
+                  <div className="space-y-3">{section.paragraphs.map((paragraph, index) => <p key={index}><EditableText contentKey={`trajectory.${stage.heading}.section.${sectionIndex}.paragraph.${index}`} fallback={paragraph} /></p>)}</div>
+                </section>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -2202,15 +2160,20 @@ function HistoryHubPage({ nav, session, page }: { nav: (p: Page) => void; sessio
             Estudio en grupo de la encíclica social Fratelli tutti
           </a>
         </nav>
-        <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
-          {isGroupStudy ? <FratelliPage nav={nav} session={session} /> : <>
-            <div id="origenes" className="scroll-mt-28"><SermonsPage nav={nav} session={session} /></div>
-            <div id="trayectoria" className="scroll-mt-28"><PersonalTrajectoryPage /></div>
-            <div id="servicio-parroquial" className="scroll-mt-28"><PersonalTrajectoryPage filter="parroquial" /></div>
-            <div id="espiritualidad-carmelitana" className="scroll-mt-28"><PersonalTrajectoryPage filter="carmelitana" /></div>
-            <div id="estudios-personales" className="scroll-mt-28"><PersonalStudiesPage /></div>
-          </>}
-        </div>
+        {isGroupStudy ? (
+          <div className="overflow-hidden rounded-2xl bg-white shadow-sm"><FratelliPage nav={nav} session={session} /></div>
+        ) : (
+          <article className="mx-auto max-w-4xl rounded-2xl border border-[#E7D9C8] bg-white px-5 py-8 sm:px-10 sm:py-10">
+            <HistoryOrigins />
+            <HistoryTrajectory id="trayectoria" filter="all" title="Trayectoria personal, académica y espiritual" />
+            <HistoryTrajectory id="servicio-parroquial" filter="parroquial" title="Servicio parroquial" />
+            <HistoryTrajectory id="espiritualidad-carmelitana" filter="carmelitana" title="Espiritualidad carmelitana" />
+            <HistoryStudies />
+            <section className="border-t border-[#E7D9C8] pt-8">
+              <CommentsSection nav={nav} session={session} contentType="article" contentId="historia-de-gets" />
+            </section>
+          </article>
+        )}
       </div>
     </main>
   );
