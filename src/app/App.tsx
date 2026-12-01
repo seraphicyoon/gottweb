@@ -352,7 +352,7 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
     { label: "Inicio", page: "home" },
     { label: "Nosotros", page: "about" },
     { label: "Actividades", page: "events" },
-    { label: "Mi historia y vocación", page: "sermons" },
+    { label: "Historia", page: "sermons" },
     { label: "Teresa y Juan", page: "teresaJuan" },
     { label: "Galería", page: "gallery" },
     { label: "Contacto", page: "contact" },
@@ -365,7 +365,7 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <button onClick={() => nav("home")} className="flex items-center gap-3 text-left" aria-label="GETS, ir al inicio">
+          <button onClick={() => nav("home")} className="flex shrink-0 items-center gap-3 text-left" aria-label="GETS, ir al inicio">
             <span className="h-10 w-10 shrink-0 rounded-xl bg-[#8B4513] p-1.5 flex items-center justify-center shadow-sm" aria-hidden="true"><img src={getsLogo} alt="" className="h-full w-full object-contain" /></span>
             <span className="rounded-xl bg-[#8B4513] px-2 py-1.5" aria-hidden="true">
               <img src={getsWordmark} alt="" className="w-[165px] sm:w-[230px] h-auto" />
@@ -373,13 +373,13 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
           </button>
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden xl:flex shrink-0 items-center gap-1 whitespace-nowrap">
             {links.map((l) => (
               <button
                 key={l.page}
                 onClick={() => nav(l.page)}
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  page === l.page
+                className={`px-2.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  (page === l.page || (l.page === "sermons" && ["fratelli", "studies", "parroquial", "carmelitana"].includes(page)))
                     ? "bg-[#F5EFE8] text-[#8B4513]"
                     : "text-gray-600 hover:text-[#8B4513] hover:bg-gray-50"
                 }`}
@@ -390,7 +390,7 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
           </nav>
 
           {/* CTAs */}
-          <div className="hidden xl:flex items-center gap-2">
+          <div className="hidden xl:flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               onClick={() => nav("login")}
               className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#8B4513] transition-colors"
@@ -422,7 +422,7 @@ function Nav({ page, nav, mobileOpen, setMobileOpen }: {
               key={l.page}
               onClick={() => nav(l.page)}
               className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium mb-1 transition-colors ${
-                page === l.page ? "bg-[#F5EFE8] text-[#8B4513]" : "text-gray-600 hover:bg-gray-50"
+                (page === l.page || (l.page === "sermons" && ["fratelli", "studies", "parroquial", "carmelitana"].includes(page))) ? "bg-[#F5EFE8] text-[#8B4513]" : "text-gray-600 hover:bg-gray-50"
               }`}
             >
               {l.label}
@@ -1010,7 +1010,7 @@ function HistoryOrigins() {
             <EditableList compact listKey="history.mission.group2" items={["**Semana de Espiritualidad Teresiano-Sanjuanista (Año aprox. 2005):** Expositores y dirigentes: Maximiliano Herraiz García ocd y Luis Jorge González. Lugar: Casa de Ana María Rabaté.","**Conferencias sobre Santa Teresa de Jesús y San Juan de la Cruz:** Ponente: Maximiliano Herraiz García ocd. Lugar: Seminario de Tampico (Duración: Tres años).","**Talleres de Formación espiritual aplicada a las misiones:** Coordinadores: Luis Jorge González ocd y María Luisa Rodríguez Assemat oscd. Lugar: Seminarios carmelitas en Nairobi, Kenia y en Morogoro, Tanzania.","**Talleres de formación en desarrollo humano y fe para agentes de Pastoral:** Conferencista y coordinadora: María Luisa Rodríguez Assemat. Lugar: Ciudad Madero, Tamaulipas (Duración: Seis años).","**Clases Teresiano-Sanjuanistas:** María Luisa Rodríguez Assemat. Lugar: Instituto Cultural Tampico (Duración: Diez años).","**Retiros en línea.**"]} />
           </div>
 
-          <div className="border-b border-[#E7D9C8] pb-4">
+          <div>
             <h4 className="font-bold text-[#8B4513] text-sm mb-2"><EditableText contentKey="site.sermons.009" fallback={"3. Congresos y Simposios"} /></h4>
             <EditableList compact listKey="history.mission.group3" items={["**Simposio de Psicología y Espiritualidad en Roma (2003):** Participación en Roma de María Luisa Rodríguez Assemat con el Grupo de Psicología y Espiritualidad.","**Congreso Internacional de Mística en Münsterschwarzach, Alemania:** Participación de José Ignacio Rodríguez Assemat y María Luisa Rodríguez Assemat."]} />
           </div>
@@ -2155,9 +2155,9 @@ function HistoryHubPage({ nav, session, page }: { nav: (p: Page) => void; sessio
       </header>}
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <nav className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-[#E7D9C8] bg-white p-2 shadow-sm" aria-label="Temas de historia">
-          <a href={PAGE_PATHS.sermons} aria-current={isGroupStudy ? undefined : "page"} className={linkStyle(!isGroupStudy)}>Mi historia y vocación</a>
+          <a href={PAGE_PATHS.sermons} aria-current={isGroupStudy ? undefined : "page"} className={linkStyle(!isGroupStudy)}>Historia</a>
           <a href={PAGE_PATHS.fratelli} aria-current={isGroupStudy ? "page" : undefined} className={linkStyle(isGroupStudy)}>
-            Estudio en grupo de la encíclica social Fratelli tutti
+            Fratelli tutti
           </a>
         </nav>
         {isGroupStudy ? (
